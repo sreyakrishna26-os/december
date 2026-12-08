@@ -77,7 +77,7 @@ btn('Close','cl',()=>box.close());if(all.length>1){btn('Previous','pv',()=>step(
 box.onclick=e=>{if(e.target==box)box.close()};box.onkeydown=e=>{if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)};
 const leave=()=>box.close();addEventListener('hashchange',leave,{once:true});box.onclose=()=>{removeEventListener('hashchange',leave);box.remove()};document.body.append(box);box.showModal()}
 function item(m){const box=E('figure');
-if(m.asset){const src='/_blob/'+encodeURIComponent(m.asset);box.append(m.type=='video'?E('video',{src,controls:true,preload:'metadata'}):E('button',{className:'zoom',ariaLabel:'View full screen',onclick:()=>full(src)},E('img',{src,alt:m.caption||m.cat,loading:'lazy'})))}
+if(m.asset){const src=window.__wwAssetUrl?window.__wwAssetUrl(m.asset):'/_blob/'+encodeURIComponent(m.asset);box.append(m.type=='video'?E('video',{src,controls:true,preload:'metadata'}):E('button',{className:'zoom',ariaLabel:'View full screen',onclick:()=>full(src)},E('img',{src,alt:m.caption||m.cat,loading:'lazy'})))}
 const cap=E('figcaption',{textContent:m.caption||''});box.append(cap);
 if(ADMIN){const msg=E('small'),ed=E('button',{textContent:'Edit'}),del=E('button',{textContent:'Delete'});
 ed.onclick=()=>{const i=E('input',{value:m.caption||''}),s=E('button',{textContent:'Save'});s.onclick=()=>run(msg,()=>DB.collection('media').doc(m.key).update({caption:i.value}));cap.replaceChildren(i,s)};

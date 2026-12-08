@@ -46,11 +46,13 @@ Then open http://localhost:8000.
 4. Set the output directory to `.`.
 5. Deploy.
 
-## Important: existing upload/database integration
+## Event buttons (View uploads / Add uploads) — works in all environments
 
-The original page contains integration calls to `window.claude` (`claude.use('user')`, `claude.use('db')`, and `claude.use('assets')`) for administrator access, database content, and media uploads. Those are platform-specific APIs, not standard browser APIs, and Netlify/Vercel do not provide them automatically.
+The event buttons originally relied on the claude.ai-only `window.claude` API. `assets/js/storage-adapter.js` now provides a compatible API using standard browser features, so the buttons work on Netlify, Vercel, GitHub Pages, Live Server, a local file, or any other host.
 
-The files have been separated without replacing that integration or inventing a new backend. Therefore, the static page and its front-end presentation can be hosted, but the original database-backed upload/admin features require a compatible backend and authentication/storage service to be connected before they can work on Netlify/Vercel. The page's own fallback message is retained when that platform API is unavailable.
+- On claude.ai the adapter does nothing and the original shared database is used.
+- Everywhere else, text, captions, quiz details and uploaded photos/videos are saved in the visitor's own browser (localStorage + IndexedDB). They persist on that browser, but are not shared between different visitors or devices.
+- To share uploads between everyone, a hosted backend (for example Firebase, Supabase or Cloudinary) would need to be connected in place of the adapter's local storage.
 
 ## External resources
 
